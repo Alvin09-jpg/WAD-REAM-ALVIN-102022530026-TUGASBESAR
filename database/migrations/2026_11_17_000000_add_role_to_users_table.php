@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // Semua user lama/baru otomatis berperan 'user'
             $table->string('role', 20)->default('user')->after('password');
         });
     }

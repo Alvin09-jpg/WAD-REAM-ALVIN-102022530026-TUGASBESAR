@@ -9,16 +9,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->buatAkun('Admin', 'admin@toko.test', 'admin');
-        $this->buatAkun('User Biasa', 'user@toko.test', 'user');
+        $this->buatAkun('admin', 'admin@toko.test', 'admin');
+        $this->buatAkun('user', 'user@toko.test', 'user');
     }
 
-    // Aman dijalankan berkali-kali (tidak membuat duplikat)
     private function buatAkun(string $nama, string $email, string $role): void
     {
         $u = User::firstOrNew(['email' => $email]);
         $u->name     = $nama;
-        $u->password = 'password123'; // di-hash otomatis oleh cast 'hashed'
+        $u->password = 'password123';
         $u->role     = $role;
         $u->save();
     }
